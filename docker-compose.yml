@@ -1,0 +1,20 @@
+services:
+  vuln:
+    build: ./lab
+    container_name: cve-2026-15409-vuln
+    environment:
+      MODE: vuln
+      LAB_COOKIE: sma_lab_cookie_9f3c7a1e5b2d4c60
+    ports:
+      - "127.0.0.1:18080:8080"
+    restart: unless-stopped
+
+  patched:
+    build: ./lab
+    container_name: cve-2026-15409-patched
+    environment:
+      MODE: patched
+      LAB_COOKIE: sma_lab_cookie_9f3c7a1e5b2d4c60
+    ports:
+      - "127.0.0.1:18081:8080"
+    restart: unless-stopped
